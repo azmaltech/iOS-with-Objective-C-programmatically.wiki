@@ -1,0 +1,47 @@
+
+//  ViewController.h file
+#import <UIKit/UIKit.h>
+
+@interface ViewController : UIViewController
+
+
+@end
+...............................
+
+//  ViewController.m file
+
+#import "ViewController.h"
+
+@interface ViewController ()
+
+@end
+
+@implementation ViewController
+
+- (void)viewDidLoad {
+  [super viewDidLoad];
+  // Do any additional setup after loading the view, typically from a nib.
+  
+UILabel *myLabel = [[UILabel alloc] initWithFrame: CGRectMake (50,50,200,50)];
+  /*
+   // CGRect labelLocation = CGRectMake(100, 100, 200, 100);
+    CGRect labelLocation = CGRectMake((self.view.frame.size.width/2), (self.view.frame.size.height/2), 200, 50); // to put the label in center
+    UILabel *myLabel = [[UILabel alloc] initWithFrame:labelLocation];
+  */
+  myLabel.text = @"Wecome to our Home";
+  myLabel.textColor = [UIColor redColor]; // text color
+  myLabel.backgroundColor = [UIColor greenColor];
+  [self.view addSubview: myLabel]; // self is main view
+  
+  
+}
+
+
+- (void)didReceiveMemoryWarning {
+  [super didReceiveMemoryWarning];
+  // Dispose of any resources that can be recreated.
+}
+
+
+@end
+
