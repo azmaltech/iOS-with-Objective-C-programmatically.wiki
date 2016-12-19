@@ -1,0 +1,47 @@
+// ViewController.h file
+#import <UIKit/UIKit.h>
+
+@interface ViewController : UIViewController
+@property (weak, nonatomic) IBOutlet UIButton *redButton;
+
+@end
+//.............................................
+
+
+/
+//  ViewController.m file
+
+#import "ViewController.h"
+
+@interface ViewController ()
+
+@end
+
+@implementation ViewController
+
+- (void)viewDidLoad {
+  [super viewDidLoad];
+  // Do any additional setup after loading the view, typically from a nib.
+  UIButton *button = [UIButton buttonWithType : UIButtonTypeSystem];
+  [button setTitle: @"Press Me" forState: UIControlStateNormal];
+  [button sizeToFit];
+  [self.view addSubview: button]; // a new view on old view
+  button.center = CGPointMake(160, 60);// set a new (x, y) point for the button's center
+  
+  // add an action in current code file (i.e. target)
+  [button addTarget: self action: @selector(buttonPressed:) forControlEvents: UIControlEventTouchUpInside];
+}
+
+- (void) buttonPressed: (UIButton *)button{
+  NSLog(@"the button has been pressed, Mr Azmal"); // it will preview after click button
+}
+
+
+- (void)didReceiveMemoryWarning {
+  [super didReceiveMemoryWarning];
+  // Dispose of any resources that can be recreated.
+}
+
+
+@end
+
