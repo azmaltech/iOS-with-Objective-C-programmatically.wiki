@@ -29,6 +29,7 @@ UILabel *myLabel = [[UILabel alloc] initWithFrame: CGRectMake (50,50,200,50)];
     UILabel *myLabel = [[UILabel alloc] initWithFrame:labelLocation];
   */
   myLabel.text = @"Wecome to our Home";
+textFieldName.font = [UIFont fontWithName: @"Times New Roman" size:25];
   myLabel.textColor = [UIColor redColor]; // text color
   myLabel.backgroundColor = [UIColor greenColor];
   [self.view addSubview: myLabel]; // self is main view
@@ -44,4 +45,3 @@ UILabel *myLabel = [[UILabel alloc] initWithFrame: CGRectMake (50,50,200,50)];
 
 
 @end
-
