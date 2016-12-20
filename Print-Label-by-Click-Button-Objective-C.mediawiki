@@ -1,0 +1,189 @@
+
+//  User.h
+
+#import <Foundation/Foundation.h>
+
+@interface User : NSObject
+
+@property(nonatomic,copy) NSString* textField4UserName;  
+@property(nonatomic,copy) NSString* textField4UserPassword; 
+
+
+@end
+
+................................
+//  User.m file
+
+#import "User.h"
+
+@implementation User
+
+@synthesize textField4UserName;
+@synthesize textField4UserPassword;
+
+
+@end
+
+..........................
+//  ViewController.h file
+
+#import <UIKit/UIKit.h>
+#import "User.h"
+
+
+@interface ViewController : UIViewController<UITextFieldDelegate>
+
+
+@property(nonatomic,strong) UITextField *userNameOrEmail;  //userEmail;
+@property(nonatomic,strong) UITextField *userPassword; //passworld;
+@property(nonatomic,strong) User *user;
+@property(nonatomic,weak) UILabel *myLabel;
+
+
+@end
+
+................................................
+//  ViewController.m file
+
+#import "ViewController.h"
+
+@interface ViewController ()
+
+@end
+
+@implementation ViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    
+  UILabel *myLabel = [[UILabel alloc] initWithFrame: CGRectMake (50,10,200,50)];
+  
+  myLabel.text = @"Welcome to wordpress";
+  myLabel.textColor = [UIColor redColor]; // text color
+  myLabel.backgroundColor = [UIColor yellowColor];
+  [self.view addSubview: myLabel]; // self is main view    [self showAuthentication];
+  
+  
+    // textField for user email input
+    self.userNameOrEmail = [[UITextField alloc]init];
+    self.userNameOrEmail.frame = CGRectMake(50, 100, 300, 40);
+    self.userNameOrEmail.delegate = self;
+    self.userNameOrEmail.backgroundColor = [UIColor grayColor];
+    self.userNameOrEmail.textColor = [UIColor blackColor];
+    self.userNameOrEmail.placeholder = @"Type your email";
+    self.userNameOrEmail.returnKeyType = UIReturnKeyNext;
+    [self.view addSubview:self.userNameOrEmail];
+    
+    
+    
+    
+    //textField for user password input
+    self.userPassword = [[UITextField alloc]init];
+    self.userPassword.frame = CGRectMake(50, 200, 300, 40);
+    self.userPassword.delegate = self;
+    self.userPassword.backgroundColor = [UIColor grayColor];
+    self.userPassword.textColor = [UIColor blackColor];
+    self.userPassword.placeholder = @"Type your password";
+    self.userPassword.secureTextEntry = YES;
+    self.userPassword.returnKeyType = UIReturnKeyDone;
+    [self.view addSubview:self.userPassword];
+    
+    
+    
+    
+    //button
+    UIButton* button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+    button.frame = CGRectMake(160, 300, 70, 50);
+    [button setTitle:@"Submit" forState:UIControlStateNormal];
+    [button addTarget:self action:@selector(submitAction:) forControlEvents:UIControlEventTouchUpInside];
+    [self.view addSubview:button];
+    button.backgroundColor = [UIColor blueColor];
+    [button.layer setBorderWidth:1.5];
+    [button.layer setBorderColor:[[UIColor blackColor] CGColor]];
+    
+    
+    self.user = [[User alloc]init];
+}
+
+
+-(void)submitAction:(UIButton*) sender{
+  UILabel *myLabel = [[UILabel alloc] initWithFrame: CGRectMake (50,10,200,50)];
+  
+  myLabel.text = @"%@  %@",self.userNameOrEmail,_userPassword;
+  myLabel.textColor = [UIColor redColor]; // text color
+  myLabel.backgroundColor = [UIColor greenColor];
+  [self.view addSubview: myLabel]; // self is main view    [self showAuthentication];
+}
+
+
+
+#pragma mark --
+#pragma mark -- UITextFieldDelegate
+
+
+-(void)textFieldDidBeginEditing:(UITextField *)textField{
+    
+    if(textField == self.userNameOrEmail ){
+        
+       self.user.textField4UserName = @"";
+    
+    }else if (textField == self.userPassword){
+    
+       self.user.textField4UserPassword = @"";
+    }
+}
+
+
+-(void)textFieldDidEndEditing:(UITextField *)textField{
+    
+    if(textField == self.userNameOrEmail){
+        
+        self.user.textField4UserName = textField.text;
+        
+    }else if (textField == self.userPassword){
+        
+        self.user.textField4UserPassword = textField.text;
+    }
+    
+}
+
+
+-(BOOL)textFieldShouldReturn:(UITextField *)textField{
+    
+    if(textField == self.userNameOrEmail){
+        
+        [textField resignFirstResponder];
+        [self.userPassword becomeFirstResponder];
+        
+        
+        
+    }else if (textField == self.userPassword){
+        [textField resignFirstResponder];
+        [self showAuthentication];
+    }
+    
+    return YES;
+}
+
+
+
+
+-(void)showAuthentication{
+    
+    if(self.user.textField4UserName.length > 0 && self.user.textField4UserPassword.length > 0){
+        
+        NSString *message = [NSString stringWithFormat:@"%@ %@",self.user.textField4UserName, self.user.textField4UserPassword];
+        
+        UIAlertController *alertController = [UIAlertController alertControllerWithTitle:@"Message" message:message preferredStyle:UIAlertControllerStyleAlert];
+        
+        UIAlertAction *ok =  [UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil];
+        [alertController addAction:ok];
+        
+        [self presentViewController:alertController animated:YES completion:nil];
+
+    }
+
+}
+
+
+@end
