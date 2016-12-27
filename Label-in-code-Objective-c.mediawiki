@@ -27,8 +27,12 @@ NSString *firstname = @"Hello World";
   name.textColor = [UIColor greenColor];
   name.textAlignment = UITextAlignmentCenter;
   name.font = [UIFont fontWithName:@"Arial Rounded MT Bold" size: 26];
-  
-  [self.view addSubview:name];
+    self.name.text = @"Mohammad \n Azmal";
+  self.name.numberOfLines = 2;
+  self.name.shadowColor = [UIColor cyanColor];
+  self.name.shadowOffset = CGSizeMake(2.0, 2.0); // first one is x, second one is y size  
+
+[self.view addSubview:name];
   
 }
 
@@ -38,4 +42,3 @@ NSString *firstname = @"Hello World";
 }
 
 @end
-
