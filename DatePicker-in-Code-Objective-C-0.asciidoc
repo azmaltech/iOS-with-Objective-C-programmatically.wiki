@@ -1,0 +1,9 @@
+. . CGRect pickerFrame = CGRectMake(0,250,0,0);
+. .  
+. . datumPrikker = [[UIDatePicker alloc] initWithFrame:pickerFrame];
+. . datumPrikker.backgroundColor = [UIColor whiteColor];
+. . datumPrikker.datePickerMode = UIDatePickerModeDate;
+. . datumPrikker.opaque = NO;
+. .  
+. . [datumPrikker addTarget:self action:@selector(pickerChanged:targetLabel:) forControlEvents:UIControlEventValueChanged];
+. . [self.view addSubview:datumPrikker];
