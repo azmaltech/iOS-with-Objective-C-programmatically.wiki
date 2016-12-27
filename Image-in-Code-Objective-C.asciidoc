@@ -3,7 +3,7 @@ UIImage *image = [UIImage imageNamed:@"menu.png"];
 imageHolder.image = image;
 
 
-/* optional: */
+// optional: 
 
 // [imageHolder sizeToFit];
 
