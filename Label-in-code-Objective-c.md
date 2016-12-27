@@ -4,7 +4,7 @@
 @interface ViewController : UIViewController
 
 @end
-//........................
+
 
 #import "ViewController.h"
 
