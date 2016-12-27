@@ -1,12 +1,12 @@
-. UIImageView *imageHolder = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 280, 192)];
-UIImage *image = [UIImage imageNamed:@"menu.png"];
-imageHolder.image = image;
+.  UIImageView *imageHolder = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, 280, 192)];
+. UIImage *image = [UIImage imageNamed:@"menu.png"];
+. imageHolder.image = image;
 
 
-// optional: 
+. // optional: 
 
-// [imageHolder sizeToFit];
+. // [imageHolder sizeToFit];
 
 
 
-[cell addSubview:imageHolder];
+. [cell addSubview:imageHolder];
