@@ -1,0 +1,14 @@
+1. UILabel *fromLabel = [[UILabel alloc]initWithFrame:CGRectMake(91, 15, labelSize.width, labelSize.height)];
+1. fromLabel.text = text;
+1. fromLabel.font = customFont;
+1. fromLabel.numberOfLines = 1;
+1. fromLabel.baselineAdjustment = UIBaselineAdjustmentAlignBaselines; 
+1. // or UIBaselineAdjustmentAlignCenters, or UIBaselineAdjustmentNone
+1. fromLabel.adjustsFontSizeToFitWidth = YES;
+1. fromLabel.adjustsLetterSpacingToFitWidth = YES;
+1. fromLabel.minimumScaleFactor = 10.0f/12.0f;
+1. fromLabel.clipsToBounds = YES;
+1. fromLabel.backgroundColor = [UIColor clearColor];
+1. fromLabel.textColor = [UIColor blackColor];
+1. fromLabel.textAlignment = NSTextAlignmentLeft;
+1. [collapsedViewContainer addSubview:fromLabel];
